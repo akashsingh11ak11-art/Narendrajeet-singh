@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narendrajeet Singh | Curated Fine Art</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #FAF5F0; 
+            --text-dark-brown: #4D3728;
+            --button-brown: #8E6043;
+            --warm-gold: #C9A77C;
+            --text-mid-brown: #6B5B4F;
+        }
+
+        /* Essential Overflow Fixes for Spck Editor and mobile browsers */
+        html, body { 
+            margin: 0; 
+            padding: 0; 
+            width: 100%; 
+            max-width: 100vw; 
+            overflow-x: hidden; 
+            box-sizing: border-box;
+        }
+
+        *, *::before, *::after { box-sizing: inherit; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark-brown);
+            line-height: 1.8;
+        }
+        h1, h2, h3, .logo { font-family: 'Cinzel', serif; font-weight: 500; }
+        a { text-decoration: none; color: inherit; transition: color 0.3s; }
+
+        /* HEADER / NAVBAR - Fixed with Black/White Contact Us */
+        header {
+            position: fixed;
+            top: 0; 
+            left: 0;
+            right: 0;
+            width: 100%;
+            background: rgba(250, 245, 240, 0.98);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #e1d6c8;
+            z-index: 9999;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 30px; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; align-items: center; }
+        
+        /* BLACK & WHITE CONTACT BUTTON */
+        .btn-header {
+            background: #000000;
+            color: #ffffff !important;
+            padding: 10px 24px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border: 2px solid #000000;
+            border-radius: 2px;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+        .btn-header:hover {
+            background: transparent;
+            color: #000000 !important;
+        }
+
+        /* UTILITIES */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 120px 0; }
+        .text-center { text-align: center; }
+        .btn-luxury {
+            display: inline-block;
+            padding: 16px 45px;
+            background: var(--button-brown);
+            color: var(--bg-cream);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            border: 1px solid var(--button-brown);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .btn-luxury:hover { background: var(--bg-cream); color: var(--button-brown); }
+        .section-title { font-size: 2.5rem; margin-bottom: 20px; letter-spacing: 3px; }
+        .section-subtitle { font-size: 1rem; color: var(--text-mid-brown); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 60px; }
+
+        /* 1. HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background-color: var(--bg-cream);
+            margin-top: 60px;
+        }
+        .hero-text { flex: 1; padding-right: 50px; }
+        .hero-text h1 { font-size: 4.5rem; line-height: 1.1; margin-bottom: 30px; }
+        .hero-text p { font-size: 1.2rem; color: var(--text-mid-brown); margin-bottom: 40px; }
+        .hero-image { flex: 1; height: 80%; }
+        
+        /* Restoration of floating animation (Turn 11) */
+        .hero-image img { 
+            width: 100%; height: 100%; object-fit: cover; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+            animation: floatHero 6s ease-in-out infinite;
+        }
+        
+        @keyframes floatHero {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* 2. THE ARTIST SECTION */
+        .artist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .artist-photo img { width: 100%; max-width: 500px; margin: 0 auto; display: block; filter: sepia(10%); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .artist-bio h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .artist-bio p { margin-bottom: 20px; font-size: 1.1rem; color: #444; }
+        .stats { display: flex; gap: 40px; margin-top: 40px; border-top: 1px solid #d1c1af; padding-top: 20px; }
+        .stat-box h4 { font-family: 'Cinzel'; font-size: 1.8rem; color: var(--button-brown); }
+        .stat-box span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-mid-brown); }
+
+        /* 3. CURATED GALLERY */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            perspective: 1000px;
+        }
+        .art-piece {
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        
+        /* Gallery Images - Initial state (Sepia/Grayscale mix for aging effect) */
+        .art-piece img { 
+            width: 100%; 
+            height: 450px; 
+            object-fit: cover; 
+            margin-bottom: 15px;
+            transition: transform 0.6s, filter 0.6s;
+            filter: grayscale(15%) sepia(10%); /* Subtly monochrome/aged initially */
+        }
+        
+        /* PREMIUM GALLERY EFFECT: Color Reveal & Lift on Click/Hover */
+        .art-piece:active, .art-piece:hover {
+            transform: translateY(-8px); /* Lift off the page */
+            box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+        }
+        
+        .art-piece:active img, .art-piece:hover img {
+            transform: scale(1.03); /* Subtle scale (less than the full 1.1 zoom previously) */
+            filter: grayscale(0%) sepia(0%); /* Full color reveal */
+        }
+
+        .art-info { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid #eee; }
+        .art-info h3 { font-size: 1.2rem; }
+        .status { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--warm-gold); }
+
+        /* 4. COMMISSION PROCESS */
+        .process-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; }
+        .step { text-align: center; padding: 30px; border: 1px solid #e7dfd5; }
+        .step-num { font-family: 'Cinzel'; font-size: 3rem; color: var(--button-brown); opacity: 0.5; margin-bottom: 15px; }
+        .step h3 { font-size: 1.3rem; margin-bottom: 15px; }
+
+        /* 5. CONTACT / FOOTER */
+        .contact-section { background-color: var(--text-dark-brown); color: var(--bg-cream); padding: 100px 5%; text-align: center; }
+        .contact-section .section-title, .contact-section .section-subtitle { color: var(--bg-cream); }
+        .contact-section .section-subtitle { color: #d6c8b9; }
+        .contact-form { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        .contact-form input, .contact-form textarea {
+            width: 100%; padding: 18px; border: 1px solid #5d4a3b; background: #3b2b20; color: white;
+            font-family: 'Lato'; font-size: 1rem;
+        }
+        .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--warm-gold); }
+        
+        .contact-form .btn-luxury {
+            margin-top: 10px; border-color: var(--warm-gold); background: var(--warm-gold); color: var(--text-dark-brown);
+        }
+        .contact-form .btn-luxury:hover { background: var(--bg-cream); border-color: var(--bg-cream); color: var(--text-dark-brown); }
+        
+        footer { margin-top: 80px; padding-top: 40px; border-top: 1px solid #5d4a3b; font-size: 0.9rem; color: #a19385; }
+        .payments { margin-top: 15px; letter-spacing: 2px; font-size: 0.8rem; }
+
+        /* Scroll Animation class */
+        .reveal {
+            position: relative;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 1s ease;
+        }
+        .reveal.active {
+            transform: translateY(0px);
+            opacity: 1;
+        }
+
+        /* 100% PERFECT MOBILE RESPONSIVE FIX (Overflow handled Turn 20) */
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; height: auto; padding-top: 120px; text-align: center; }
+            .hero-text { padding-right: 0; margin-bottom: 40px; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .artist-grid { grid-template-columns: 1fr; gap: 40px; }
+            .process-steps { grid-template-columns: 1fr; gap: 30px; }
+            
+            /* Properly locked mobile header (fixed with transparent bg and B/W button) */
+            header { 
+                padding: 15px 5%; 
+                background: rgba(250, 245, 240, 0.98); 
+                border-bottom: 1px solid #e1d6c8; 
+            }
+            
+            .logo { 
+                font-size: 13px; 
+                white-space: nowrap; 
+                letter-spacing: 1px;
+            }
+            
+            .nav-links { gap: 0; display: flex !important; align-items: center; }
+            .nav-links a:not(.btn-header) { display: none; }
+            
+            .btn-header { 
+                padding: 8px 15px; 
+                font-size: 11px; 
+                background: #000000; 
+                color: #ffffff !important; 
+                border: 1px solid #000000; 
+                font-weight: 700; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">NARENDRAJEET SINGH</div>
+        <nav class="nav-links">
+            <a href="#contact" class="btn-header">Contact Us</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h1>Sikh Heritage,<br>Masterfully Crafted.</h1>
+            <p>Exclusive fine art commissions delivering royal history and spiritual depth to collectors worldwide.</p>
+            <a href="#contact" class="btn-luxury">Acquire an Original</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://i.ibb.co/4RjyP0sL/569828929-18080089352065078-2148775212006009602-n-webp.jpg" alt="Royal Procession Masterpiece">
+        </div>
+    </section>
+
+    <section id="artist" class="container reveal">
+        <div class="artist-grid">
+            <div class="artist-photo">
+                <img src="https://i.ibb.co/dsw53jWY/504483875-18066520538065078-7952940537052200734-n-webp.jpg" alt="Warrior and Falcon">
+            </div>
+            <div class="artist-bio">
+                <h2>The Visionary</h2>
+                <p>Narendrajeet Singh Lashkarwale translates the grandeur of history into premium, museum-quality artwork. Every brushstroke is a testament to legacy, meticulously tailored for the modern art connoisseur.</p>
+                <p>Currently accepting private commissions globally, bringing bespoke artistry from India to homes in Canada, the UK, and beyond.</p>
+                <div class="stats">
+                    <div class="stat-box">
+                        <h4>12.9K+</h4>
+                        <span>Global Collectors</span>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Global</h4>
+                        <span>Insured Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="container text-center reveal">
+        <h2 class="section-title">Curated Collection</h2>
+        <p class="section-subtitle">Click to reveal full color & focus</p>
+        
+        <div class="gallery-grid text-left">
+            <div class="art-piece">
+                <img src="https://i.ibb.co/jvGkTWnC/515432962-18068231498065078-3650439722654886129-n-webp.jpg" alt="Bow and Arrow Painting">
+                <div class="art-info">
+                    <h3>Warrior's Legacy</h3>
+                    <span class="status">Private Commission</span>
+                </div>
+            </div>
+            <div class="art-piece">
+                <img src="https://i.ibb.co/vxgv3DMR/573142055-18081141032065078-4889464868356299732-n-webp.jpg" alt="Seated Guru Painting">
+                <div class="art-info">
+                    <h3>Spiritual Awakening</h3>
+                    <span class="status">Available</span>
+                </div>
+            </div>
+            <div class="art-piece">
+                <img src="https://i.ibb.co/XZKRcQgq/494554486-18062263370065078-4537341248277126362-n-webp.jpg" alt="Royal Meal Painting">
+                <div class="art-info">
+                    <h3>The Royal Court</h3>
+                    <span class="status">Sold (UK)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container text-center reveal">
+        <h2 class="section-title">The Commission Process</h2>
+        <p class="section-subtitle">From Vision to Canvas</p>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-num">01</div>
+                <h3>Consultation</h3>
+                <p>Share your vision, dimensions, and spatial aesthetics to conceptualize the piece.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">02</div>
+                <h3>Creation</h3>
+                <p>Approve the preliminary draft before the masterwork begins in oil or acrylic.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">03</div>
+                <h3>Acquisition</h3>
+                <p>Secure global shipping with full insurance and real-time tracking to your door.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section reveal">
+        <h2 class="section-title">Initiate a Commission</h2>
+        <p class="section-subtitle">Secure your place in the artist's schedule.</p>
+        
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Enquiry system connected in the final ₹16,000 package.');">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="text" placeholder="Shipping Destination (e.g., Toronto, Canada)">
+            <textarea rows="5" placeholder="Details of your requested commission..." required></textarea>
+            <button type="submit" class="btn-luxury">Submit Inquiry</button>
+        </form>
+
+        <footer>
+            <p>&copy; 2026 Narendrajeet Singh Lashkarwale. All Rights Reserved.</p>
+            <p class="payments">ACCEPTED: PAYPAL | STRIPE | INTERNATIONAL WIRE</p>
+        </footer>
+    </section>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                } else {
+                    reveals[i].classList.remove("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Check once on load
+    </script>
+</body>
+</html>
